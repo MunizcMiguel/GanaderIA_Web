@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GanaderIA · Menos papeleo para el ganadero</title>
+    <meta
+      name="description"
+      content="GanaderIA: herramienta para que el ganadero de vacuno de Asturias haga sus trámites (RemoWeb, crotales, plazos y cuaderno de explotación) en un minuto y sin repetirlos. Prueba la demo y apoya la propuesta."
+    />
+    <link rel="icon" href="assets/logos/GIA.svg" type="image/svg+xml" />
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              marca: { DEFAULT: '#0f3d2e', oscuro: '#0a2a20', claro: '#e7f0ec' },
+              ia: '#047857',
+              amarillo: '#facc15',
+              tinta: '#14201b',
+              gris: '#5b6b64',
+              linea: '#d9e2dd',
+              alerta: '#b42318',
+            },
+            fontFamily: { sans: ['Inter', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'] },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-white font-sans text-tinta antialiased">
+    <!-- Cabecera -->
+    <header class="sticky top-0 z-30 border-b border-linea bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <a href="#inicio" class="flex items-center gap-2" aria-label="GanaderIA, inicio">
+          <img src="assets/logos/GIA.svg" alt="" class="h-9 w-9" />
+          <span class="text-xl font-extrabold tracking-tight">Ganader<span class="text-ia">IA</span></span>
+        </a>
+        <nav class="hidden items-center gap-6 text-sm font-semibold text-gris md:flex" aria-label="Secciones">
+          <a href="#reto" class="hover:text-marca">El reto</a>
+          <a href="#demo" class="hover:text-marca">Demo</a>
+          <a href="#equipo" class="hover:text-marca">Equipo</a>
+        </nav>
+        <a href="#apoyo" class="rounded-xl bg-amarillo px-4 py-2 text-sm font-bold text-marca shadow-sm hover:brightness-95">Apoyar</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- HERO -->
+      <section class="relative overflow-hidden bg-marca text-white">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.15fr_1fr] md:py-20">
+          <div class="flex flex-col gap-6">
+            <p class="w-fit rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-amarillo" data-convocatoria>
+              Propuesta presentada a [convocatoria]
+            </p>
+            <h1 class="text-4xl leading-tight font-extrabold tracking-tight md:text-5xl">
+              El papeleo de la ganadería, hecho en la cuadra <span class="text-amarillo">en un minuto</span> y sin repetirlo dos veces.
+            </h1>
+            <p class="max-w-xl text-lg text-white/85">
+              GanaderIA ayuda al ganadero de vacuno de Asturias con los trámites de RemoWeb, los crotales, los plazos legales y el
+              nuevo cuaderno de explotación: se dice o se apunta una vez y la herramienta prepara el resto.
+            </p>
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#demo"
+                class="flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-amarillo px-6 text-lg font-bold text-marca shadow-lg hover:brightness-95"
+              >
+                ▶ Probar demo interactiva
+              </a>
+              <a
+                href="#apoyo"
+                class="flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 border-white/70 px-6 text-lg font-bold text-white hover:bg-white/10"
+              >
+                ✍ Apoyar la solicitud
+              </a>
+            </div>
+            <p class="text-sm text-white/70">La firma de apoyo lleva menos de un minuto y no supone ningún compromiso económico.</p>
+          </div>
+          <!-- Maqueta del móvil -->
+          <div class="hidden justify-center md:flex" aria-hidden="true">
+            <div class="w-72 rounded-[2.2rem] border-8 border-marca-oscuro bg-white p-4 text-tinta shadow-2xl">
+              <div class="mb-3 flex items-center gap-2">
+                <img src="assets/logos/GIA.svg" alt="" class="h-7 w-7" />
+                <span class="font-extrabold">Ganader<span class="text-ia">IA</span></span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="maqueta-boton">＋<span>Altas</span></div>
+                <div class="maqueta-boton">－<span>Bajas</span></div>
+                <div class="maqueta-boton">⇄<span>Movimientos</span></div>
+                <div class="maqueta-boton">▤<span>Cuaderno</span></div>
+              </div>
+              <p class="mt-4 text-xs font-semibold tracking-wide text-gris uppercase">En curso</p>
+              <div class="mt-2 flex flex-col gap-2 text-sm">
+                <div class="flex items-center gap-2 rounded-lg border border-linea p-2"><span class="punto bg-red-600"></span>Venta · Pola de Siero</div>
+                <div class="flex items-center gap-2 rounded-lg border border-linea p-2"><span class="punto bg-orange-500"></span>Matadero · Noreña</div>
+                <div class="flex items-center gap-2 rounded-lg border border-linea p-2"><span class="punto bg-green-600"></span>Venta · Particular</div>
+              </div>
+              <div class="mt-4 flex justify-end"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-red-700 text-white">🎙</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RETO Y OBJETIVOS -->
+      <section id="reto" class="mx-auto max-w-6xl px-4 py-16">
+        <p class="seccion-etiqueta">El reto</p>
+        <h2 class="seccion-titulo">Hoy el ganadero apunta lo mismo dos veces, y con miedo a pasarse de plazo</h2>
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          <article class="tarjeta-reto">
+            <span class="icono-reto">⟳</span>
+            <h3>Doble trabajo</h3>
+            <p>Partos, bajas o tratamientos se apuntan en el robot de ordeño o en la libreta, y luego hay que volver a teclearlos en la Agroficina Virtual / RemoWeb.</p>
+          </article>
+          <article class="tarjeta-reto">
+            <span class="icono-reto">⏱</span>
+            <h3>Plazos y sanciones</h3>
+            <p>Hay 7 días para comunicar nacimientos y bajas y 20 para poner el crotal. Un olvido puede acabar en sanción.</p>
+          </article>
+          <article class="tarjeta-reto">
+            <span class="icono-reto">✋</span>
+            <h3>La realidad de la cuadra</h3>
+            <p>Manos ocupadas, mala cobertura y el papeleo acumulado para la noche o el fin de semana. Y ahora, además, el cuaderno de abonado.</p>
+          </article>
+        </div>
+
+        <p class="seccion-etiqueta mt-16">Objetivos</p>
+        <h2 class="seccion-titulo">Lo que GanaderIA quiere conseguir</h2>
+        <ol class="mt-8 grid gap-4 md:grid-cols-2">
+          <li class="objetivo"><b>1</b><span><strong>Apuntar una sola vez.</strong> Dictar o escribir lo que pasó en la cuadra y que la herramienta prepare el trámite para RemoWeb.</span></li>
+          <li class="objetivo"><b>2</b><span><strong>Ningún plazo olvidado.</strong> Semáforo de plazos legales (7 días para comunicar, 20 para el crotal) y control de crotales libres y duplicados.</span></li>
+          <li class="objetivo"><b>3</b><span><strong>Cuadre automático.</strong> Cruzar lo que registra el robot de ordeño con el censo del Principado y avisar de lo que falta por comunicar.</span></li>
+          <li class="objetivo"><b>4</b><span><strong>Cuaderno de explotación sin teclear.</strong> Parcelas, abonados y tratamientos con el cálculo de nitrógeno hecho, listo para pasarlo a la Administración (SGA).</span></li>
+          <li class="objetivo md:col-span-2"><b>5</b><span><strong>Crecer con el sector.</strong> Un modo para cooperativas, veterinarios y gestorías, y un modelo de datos (SITRAN) preparado para otras especies y otras comunidades.</span></li>
+        </ol>
+      </section>
+
+      <!-- VÍDEO + PMV -->
+      <section id="demo" class="bg-marca-claro py-16">
+        <div class="mx-auto max-w-6xl px-4">
+          <p class="seccion-etiqueta">Pruébalo</p>
+          <h2 class="seccion-titulo">Vídeo y demo interactiva</h2>
+
+          <!-- Vídeo pitch: sustituir el marcador por el vídeo real (ver README_DESPLIEGUE.md) -->
+          <div class="mt-8 overflow-hidden rounded-3xl border border-linea bg-white shadow-sm">
+            <div id="video-pitch" class="relative aspect-video w-full bg-marca-oscuro">
+              <!--
+                Opción A (archivo):  <video src="assets/video-pitch.mp4" controls playsinline class="h-full w-full"></video>
+                Opción B (YouTube):  <iframe src="https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO" title="Vídeo de GanaderIA" class="h-full w-full" allowfullscreen></iframe>
+              -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-white">
+                <span class="flex h-16 w-16 items-center justify-center rounded-full bg-amarillo text-3xl text-marca">▶</span>
+                <p class="text-lg font-bold">Vídeo de presentación (60-90 s)</p>
+                <p class="max-w-md text-sm text-white/70">Próximamente. Mientras tanto, prueba la demo de abajo: funciona con una explotación de ejemplo.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PMV: la aplicación GanaderIA Lite publicada (la única versión; esta web no guarda copia). -->
+          <div class="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_400px]">
+            <div class="flex flex-col gap-4">
+              <h3 class="text-2xl font-extrabold">Prueba GanaderIA Lite, la aplicación de verdad</h3>
+              <p class="text-lg text-gris">
+                Viene con una ganadería de ejemplo ya cargada: vacas, crotales libres, ventas en curso y un cuaderno de explotación.
+                Toca lo que quieras; los datos se quedan en tu navegador.
+              </p>
+              <ul class="flex flex-col gap-2 text-base">
+                <li class="flex gap-3"><span class="check">1</span>Pulsa el <b>micrófono</b> y di «Ha parido la 4521 una ternera frisona».</li>
+                <li class="flex gap-3"><span class="check">2</span>Abre <b>Movimientos</b> y mira cómo avanza una venta hasta la baja.</li>
+                <li class="flex gap-3"><span class="check">3</span>Entra en <b>Cuaderno de explotación</b> y anota un abonado: el nitrógeno sale solo.</li>
+              </ul>
+              <a
+                id="abrir-lite"
+                href="https://munizcmiguel.github.io/GanaderIA_Lite/"
+                target="_blank"
+                rel="noopener"
+                class="flex min-h-14 w-fit items-center justify-center gap-2 rounded-2xl bg-marca px-6 text-lg font-bold text-amarillo shadow hover:bg-marca-oscuro"
+              >
+                Abrir GanaderIA Lite en pantalla completa ↗
+              </a>
+              <p class="text-sm text-gris">En el móvil se abre como una página normal y se puede añadir a la pantalla de inicio.</p>
+            </div>
+            <!-- Marco de móvil con la app en vivo (solo en pantallas anchas; en el móvil se usa el botón) -->
+            <div class="hidden justify-center lg:flex">
+              <div class="h-[760px] w-[380px] overflow-hidden rounded-[2.5rem] border-[10px] border-marca-oscuro bg-white shadow-2xl">
+                <iframe
+                  src="https://munizcmiguel.github.io/GanaderIA_Lite/"
+                  title="GanaderIA Lite (demo en vivo)"
+                  class="h-full w-full"
+                  loading="lazy"
+                  allow="microphone; camera; geolocation; clipboard-write"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+          <p class="mt-6 text-center text-sm text-gris">
+            La demo es la propia aplicación GanaderIA Lite publicada: siempre la última versión, sin copias.
+          </p>
+          <div class="mt-6 flex justify-center">
+            <a href="#apoyo" class="flex min-h-14 items-center justify-center rounded-2xl bg-amarillo px-6 text-lg font-bold text-marca shadow hover:brightness-95">¿Te sería útil? Apoya la solicitud →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- EQUIPO PROMOTOR -->
+      <section id="equipo" class="mx-auto max-w-6xl px-4 py-16">
+        <p class="seccion-etiqueta">Equipo promotor</p>
+        <h2 class="seccion-titulo">Quién impulsa la propuesta</h2>
+        <!-- Añadir una tarjeta por entidad cuando confirme su participación (logo en assets/logos/). -->
+        <div id="socios" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="tarjeta-socio">
+            <img src="assets/logos/PENDIENTE.svg" alt="" class="h-16 w-16" />
+            <div>
+              <h3 class="font-bold">Entidades por confirmar</h3>
+              <p class="text-sm text-gris">El equipo promotor se mostrará aquí cuando las entidades confirmen su participación.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CARTAS DE APOYO -->
+      <section id="apoyo" class="bg-marca py-16 text-white">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1fr_1.1fr]">
+          <div class="flex flex-col gap-5">
+            <p class="seccion-etiqueta !text-amarillo">Carta de apoyo</p>
+            <h2 class="text-3xl leading-tight font-extrabold md:text-4xl">Tu apoyo hace que esta propuesta salga adelante</h2>
+            <p class="text-lg text-white/85">
+              Si eres ganadero, trabajas en una cooperativa o ADS, eres veterinario o técnico, o representas a una asociación, una OCA o
+              una empresa del sector, firma tu carta de apoyo en menos de un minuto. Se adjuntará a la solicitud como prueba de que el
+              sector lo necesita.
+            </p>
+            <ul class="flex flex-col gap-3 text-white/90">
+              <li class="flex gap-3"><span class="check">✓</span>Sin descargar ni imprimir nada: se firma aquí mismo.</li>
+              <li class="flex gap-3"><span class="check">✓</span>No supone ningún compromiso económico.</li>
+              <li class="flex gap-3"><span class="check">✓</span>Recibes tu carta en PDF con un código de referencia.</li>
+            </ul>
+            <div id="prueba-social" class="hidden rounded-2xl bg-white/10 p-4" aria-live="polite"></div>
+          </div>
+
+          <form id="form-apoyo" class="rounded-3xl bg-white p-6 text-tinta shadow-2xl" novalidate>
+            <div class="flex flex-col gap-4">
+              <label class="campo"><span>Nombre y apellidos</span><input name="nombre" type="text" required autocomplete="name" placeholder="Nombre y apellidos" /></label>
+              <label class="campo"
+                ><span>Cargo / Rol</span
+                ><input name="cargo" type="text" required autocomplete="organization-title" placeholder="Ganadero/a titular, veterinario/a, técnico/a…" list="cargos"
+              /></label>
+              <datalist id="cargos">
+                <option value="Ganadero/a titular de explotación"></option>
+                <option value="Responsable de cooperativa / ADS"></option>
+                <option value="Veterinario/a"></option>
+                <option value="Técnico/a agrario/a"></option>
+                <option value="Representante de asociación de criadores"></option>
+                <option value="Personal de OCA / Administración agraria"></option>
+                <option value="Responsable de empresa del sector"></option>
+              </datalist>
+              <label class="campo"><span>Explotación / Entidad / Empresa</span><input name="entidad" type="text" required autocomplete="organization" placeholder="Nombre de la explotación o entidad" /></label>
+              <label class="campo"><span>Localidad / Provincia</span><input name="localidad" type="text" required placeholder="Ej.: Tineo (Asturias)" /></label>
+              <label class="campo"><span>Correo electrónico</span><input name="correo" type="email" required autocomplete="email" placeholder="para enviarte tu copia" /></label>
+
+              <details class="rounded-2xl border border-linea bg-marca-claro/60 p-4">
+                <summary class="cursor-pointer font-semibold text-marca">Leer texto de la Carta de Apoyo</summary>
+                <div id="texto-carta" class="mt-3 flex flex-col gap-2 text-sm leading-relaxed"></div>
+              </details>
+
+              <label class="flex items-start gap-3 text-sm">
+                <input name="consentimiento" type="checkbox" required class="mt-1 h-5 w-5 shrink-0 accent-[#0f3d2e]" />
+                <span>
+                  Apoyo esta propuesta, autorizo que mi carta se incluya en la solicitud de financiación y acepto el tratamiento de mis datos
+                  para ese fin.
+                </span>
+              </label>
+              <details class="text-xs text-gris">
+                <summary class="cursor-pointer font-semibold">Información sobre protección de datos</summary>
+                <p class="mt-2 leading-relaxed" id="rgpd"></p>
+              </details>
+
+              <p id="error-form" class="hidden rounded-xl bg-red-50 p-3 text-sm font-semibold text-alerta" role="alert"></p>
+              <button type="submit" id="boton-apoyar" class="flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-amarillo px-6 text-lg font-extrabold text-marca shadow-lg hover:brightness-95 disabled:opacity-60">
+                Apoyar Solicitud
+              </button>
+              <p class="text-center text-xs text-gris">Firma electrónica simple mediante formulario web, con registro de fecha, hora (UTC) y correo.</p>
+            </div>
+          </form>
+
+          <!-- Confirmación (se muestra tras firmar) -->
+          <div id="confirmacion" class="hidden rounded-3xl bg-white p-6 text-tinta shadow-2xl lg:col-start-2" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-linea bg-white">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-gris md:flex-row md:items-center md:justify-between">
+        <p><strong class="text-tinta">GanaderIA</strong> · <span data-convocatoria>Propuesta presentada a [convocatoria]</span></p>
+        <p id="contacto-pie"></p>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

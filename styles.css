@@ -1,0 +1,226 @@
+/* GanaderIA · web del PMV. Estilos propios (Tailwind llega por CDN). */
+:root {
+  --marca: #0f3d2e;
+  --marca-oscuro: #0a2a20;
+  --marca-claro: #e7f0ec;
+  --ia: #047857;
+  --amarillo: #facc15;
+  --tinta: #14201b;
+  --gris: #5b6b64;
+  --linea: #d9e2dd;
+  --alerta: #b42318;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+body {
+  background: #fff;
+}
+
+.seccion-etiqueta {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ia);
+}
+.seccion-titulo {
+  margin-top: 0.4rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 46rem;
+}
+
+.tarjeta-reto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--linea);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  background: #fff;
+}
+.tarjeta-reto h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.tarjeta-reto p {
+  color: var(--gris);
+}
+.icono-reto {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: var(--marca);
+  color: var(--amarillo);
+  font-size: 1.5rem;
+}
+
+.objetivo {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  border-radius: 1.25rem;
+  background: var(--marca-claro);
+  padding: 1.1rem 1.25rem;
+}
+.objetivo b {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--marca);
+  color: var(--amarillo);
+}
+
+.maqueta-boton {
+  display: flex;
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border-radius: 1rem;
+  background: var(--marca);
+  color: var(--amarillo);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.maqueta-boton span {
+  font-size: 0.75rem;
+}
+.punto {
+  display: inline-block;
+  height: 0.7rem;
+  width: 0.7rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.campo > span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gris);
+}
+.campo input,
+.campo select {
+  min-height: 3rem;
+  width: 100%;
+  border: 1px solid var(--linea);
+  border-radius: 0.85rem;
+  background: #fff;
+  padding: 0 0.9rem;
+  font-size: 1rem;
+  color: var(--tinta);
+  outline: none;
+}
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--ia);
+  box-shadow: 0 0 0 3px rgb(4 120 87 / 0.2);
+}
+.campo input[aria-invalid='true'] {
+  border-color: var(--alerta);
+}
+
+.pestana {
+  min-height: 3rem;
+  border-radius: 1rem;
+  border: 2px solid var(--linea);
+  background: #fff;
+  font-weight: 700;
+  color: var(--tinta);
+  padding: 0 0.5rem;
+}
+.pestana[aria-selected='true'] {
+  border-color: var(--marca);
+  background: var(--marca);
+  color: var(--amarillo);
+}
+
+.chip {
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--marca);
+}
+.chip:hover {
+  background: var(--marca-claro);
+}
+
+.barra {
+  height: 0.75rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--linea);
+}
+.barra > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.tarjeta-socio {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--linea);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+}
+
+.check {
+  display: flex;
+  height: 1.6rem;
+  width: 1.6rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--amarillo);
+  color: var(--marca);
+  font-weight: 800;
+}
+
+.aparece {
+  animation: aparece 0.35s ease both;
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aparece,
+  .barra > span {
+    animation: none;
+    transition: none;
+  }
+}
