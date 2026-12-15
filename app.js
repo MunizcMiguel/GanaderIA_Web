@@ -12,7 +12,7 @@
     /** Correo de contacto del proyecto (aparece en el pie y en el PDF). */
     CONTACT_EMAIL: '',
     /** Nombre de la convocatoria a la que se presenta la propuesta. */
-    CONVOCATORIA: '[convocatoria por confirmar]',
+    CONVOCATORIA: 'la convocatoria «IA en el Territorio» de la Cátedra Caja Rural',
     /** Responsable del tratamiento de los datos (lo revisa el delegado de protección de datos). */
     RESPONSABLE: 'Grupo DyMaSt de la Universidad de Oviedo',
     /** Título del proyecto tal como figura en la propuesta. */
