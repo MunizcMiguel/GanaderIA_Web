@@ -14,7 +14,7 @@
     /** Nombre de la convocatoria a la que se presenta la propuesta. */
     CONVOCATORIA: '[convocatoria por confirmar]',
     /** Responsable del tratamiento de los datos (lo revisa el delegado de protección de datos). */
-    RESPONSABLE: '[Responsable del tratamiento: entidad coordinadora, por confirmar]',
+    RESPONSABLE: 'Grupo DyMaSt de la Universidad de Oviedo',
     /** Título del proyecto tal como figura en la propuesta. */
     PROYECTO: 'GanaderIA — Gestión ganadera y trámites sin papeleo',
   };
