@@ -10,7 +10,7 @@
     /** URL de la aplicación web de Google Apps Script (termina en /exec). Vacía = modo demo. */
     WEBHOOK_URL: '',
     /** Correo de contacto del proyecto (aparece en el pie y en el PDF). */
-    CONTACT_EMAIL: '',
+    CONTACT_EMAIL: 'munizcmiguel@uniovi.es',
     /** Nombre de la convocatoria a la que se presenta la propuesta. */
     CONVOCATORIA: 'la convocatoria «IA en el Territorio» de la Cátedra Caja Rural',
     /** Responsable del tratamiento de los datos (lo revisa el delegado de protección de datos). */
@@ -53,7 +53,7 @@
 
   $('#rgpd').textContent =
     `Responsable: ${CONFIG.RESPONSABLE}. Finalidad: registrar tu carta de apoyo e incluirla en la solicitud de financiación de la propuesta, y enviarte una copia. ` +
-    'Base jurídica: tu consentimiento, que puedes retirar en cualquier momento. Conservación: durante la tramitación de la solicitud y los plazos legales de justificación. ' +
+    'Base jurídica: tu consentimiento, que puedes retirar en cualquier momento. Conservación: hasta que se resuelva la convocatoria y termine su justificación; después se borran. ' +
     'No se cederán a terceros salvo al organismo de la convocatoria como parte de la solicitud. ' +
     `Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad${CONFIG.CONTACT_EMAIL ? ` escribiendo a ${CONFIG.CONTACT_EMAIL}` : ' ante el responsable'}; y reclamación ante la Agencia Española de Protección de Datos.`;
 
