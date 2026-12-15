@@ -61,10 +61,9 @@ una versión de la app y la demo siempre es la última.
 
 ## Pendiente antes de publicar
 
-- [ ] **Convocatoria y organismo financiador**: no figuran en la documentación del proyecto. Rellenar
-      `CONFIG.CONVOCATORIA` (se muestra como «Propuesta presentada a …»; sin logos ni emblemas del financiador).
-- [ ] **Equipo promotor**: la documentación no recoge entidades ni sus papeles. Añadir solo las que hayan confirmado su
-      participación; ahora la sección muestra «Entidades por confirmar».
+- [x] **Convocatoria**: «IA en el Territorio» de la Cátedra Caja Rural (`CONFIG.CONVOCATORIA`; sin logos ni emblemas
+      del financiador).
+- [x] **Equipo promotor**: Grupo DyMaSt de la Universidad de Oviedo. Para añadir otra entidad, copia su tarjeta en `#equipo`.
 - [ ] **Responsable del tratamiento** (`CONFIG.RESPONSABLE`) y la cláusula de protección de datos: **que los revise el
       delegado de protección de datos** de la entidad coordinadora.
 - [ ] `WEBHOOK_URL` y `CONTACT_EMAIL` (vacías ahora: la web está en modo demo).
